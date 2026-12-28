@@ -1,0 +1,242 @@
+==============================================================================
+ SCIENTIFIC RESEARCH INTELLIGENCE — WINDOWS SETUP (PowerShell, NO DOCKER)
+==============================================================================
+Use Windows PowerShell or Windows Terminal (not the old cmd.exe).
+Run the steps in order. Lines starting with "#" are notes. Do not type them.
+
+Replace these placeholders:
+  YourStrongPass123   -> a Neo4j password you choose (Neo4j Desktop option)
+  YOUR_GEMINI_KEY     -> your key from https://aistudio.google.com/apikey
+  C:\Projects         -> any folder you like (avoid OneDrive-synced folders)
+
+
+==============================================================================
+ STEP 0 — INSTALL PREREQUISITES (once)
+==============================================================================
+# Skip anything already installed. winget is built into Windows 10/11.
+winget install -e --id Python.Python.3.12
+winget install -e --id OpenJS.NodeJS.LTS
+winget install -e --id Git.Git                     # optional
+
+# Close PowerShell, open a NEW one, then check versions:
+py -3.12 --version         # Python 3.12.x
+node --version             # v22.22+ or v24+
+npm --version
+
+# NVIDIA GPU laptops only:
+nvidia-smi                 # top-right shows "CUDA Version: 12.x"
+
+
+==============================================================================
+ STEP 1 — UNZIP THE PROJECT
+==============================================================================
+mkdir C:\Projects -Force
+Expand-Archive -Path "$HOME\Downloads\Scientific-Research-Intelligence.zip" -DestinationPath C:\Projects -Force
+cd C:\Projects\sri
+dir
+# You should see: backend, frontend, docs, README.md, COMMANDS_WINDOWS.txt
+# (docker-compose.yml and the Dockerfiles are optional; you can ignore them)
+
+
+==============================================================================
+ STEP 2 — NEO4J: CHOOSE ONE OPTION (A, B or C). NO DOCKER NEEDED.
+==============================================================================
+# ---------- Option A: Neo4j AuraDB Free (cloud, nothing to install) ----------
+# 1. Browser: https://console.neo4j.io -> Sign up -> verify email -> log in
+# 2. Create instance -> FREE tier -> name: sri-research
+# 3. The password is shown ONCE -> click Download (credentials .txt) and keep it private
+# 4. Wait until the instance shows "Running"
+# 5. Your .env values (step 6), copied from the downloaded file:
+#   NEO4J_URI=neo4j+s://xxxxxxxx.databases.neo4j.io
+#   NEO4J_USERNAME=neo4j
+#   NEO4J_PASSWORD=<generated password>
+#   NEO4J_DATABASE=<value from the file if present, otherwise neo4j>
+
+# ---------- Option B: Neo4j Desktop (local app on your laptop) ----------
+# 1. Download Neo4j Desktop for Windows: https://neo4j.com/download/  -> install -> open
+# 2. Click "Create instance" -> name: sri-research -> choose a 5.x version
+# 3. Set the password: YourStrongPass123   (the username is always neo4j)
+# 4. Click Start on the instance card and wait until it shows "Running"
+# 5. Your .env values (step 6):
+#   NEO4J_URI=bolt://localhost:7687
+#   NEO4J_USERNAME=neo4j
+#   NEO4J_PASSWORD=YourStrongPass123
+#   NEO4J_DATABASE=neo4j
+
+# ---------- Option C: no Neo4j for now ----------
+# Leave NEO4J_PASSWORD empty in .env. The app still runs: graph features use the
+# built-in SQLite copy of the graph (shown as "sqlite_mirror" in the UI).
+# Add Neo4j later (A or B), then run: python -m scripts.ingest   to load the graph.
+
+
+==============================================================================
+ STEP 3 — BACKEND: PYTHON VIRTUAL ENVIRONMENT
+==============================================================================
+cd C:\Projects\sri\backend
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+
+# If you get "running scripts is disabled on this system", run once and activate again:
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+.\.venv\Scripts\Activate.ps1
+
+# Your prompt now starts with (.venv). All backend commands below need this.
+python -m pip install --upgrade pip
+
+
+==============================================================================
+ STEP 4 — INSTALL PYTORCH (choose ONE)
+==============================================================================
+# CPU only (any laptop):
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+# NVIDIA GPU (match the CUDA version shown by nvidia-smi):
+pip install torch --index-url https://download.pytorch.org/whl/cu124
+#   driver showing CUDA 12.8 or newer can use: --index-url https://download.pytorch.org/whl/cu128
+
+# Check (the last value is True only with a working NVIDIA setup):
+python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
+
+
+==============================================================================
+ STEP 5 — INSTALL BACKEND PACKAGES
+==============================================================================
+pip install -r requirements.txt
+
+
+==============================================================================
+ STEP 6 — CREATE AND EDIT backend\.env
+==============================================================================
+Copy-Item .env.example .env
+notepad .env
+
+# Set these lines, then save and close Notepad:
+#   NEO4J_URI=...            (from step 2)
+#   NEO4J_USERNAME=neo4j
+#   NEO4J_PASSWORD=...       (from step 2)
+#   NEO4J_DATABASE=neo4j
+#   GEMINI_API_KEY=YOUR_GEMINI_KEY
+#   GEMINI_MODEL=gemini-3.7-flash
+#   USE_GPU=false            (true only if step 4 printed True)
+#
+# Optional, faster on a good CPU:
+#   CPU_EMBEDDING_BATCH_SIZE=16
+#   CPU_RERANK_BATCH_SIZE=8
+
+
+==============================================================================
+ STEP 7 — CHECK HARDWARE AND THE NEO4J CONNECTION
+==============================================================================
+python -m scripts.check_hardware
+# Look for "active_mode": "CPU" or "GPU"
+
+python -c "from app.graph.neo4j_client import get_neo4j; c=get_neo4j(); print('connected:', c.available(max_age=0), c.last_error or '')"
+# Must print: connected: True   (Option C prints False; that is expected)
+
+
+==============================================================================
+ STEP 8 — RUN BACKEND TESTS (no API key or GPU needed)
+==============================================================================
+pytest
+# Expected: 67 passed, 1 skipped   (68 passed on an NVIDIA GPU)
+
+
+==============================================================================
+ STEP 9 — INGEST THE DATASET
+==============================================================================
+# 9a. Quick run: SQLite + Neo4j graph only (a few minutes)
+python -m scripts.ingest --skip-embeddings
+
+# 9b. Full run: builds vectors (first time downloads BGE-M3, ~2.3 GB)
+python -m scripts.ingest
+# CPU: ~20–60 min.  GPU: a few minutes.
+# If it stops midway, run the same command again: it resumes.
+#
+# Check the summary:
+#   rows_detected 413 | unique_doi 412 | "neo4j_written": true  (false with Option C)
+#   embeddings "status": "completed" | "index_size": 5911
+
+
+==============================================================================
+ STEP 10 — START THE BACKEND (keep this window open)
+==============================================================================
+uvicorn app.main:app --port 8000
+# API docs:  http://localhost:8000/docs
+# Health:    http://localhost:8000/api/system/health
+# The first chat question downloads the reranker (~2.2 GB, once).
+
+
+==============================================================================
+ STEP 11 — FRONTEND (open a SECOND PowerShell window)
+==============================================================================
+cd C:\Projects\sri\frontend
+npm install
+npm test              # expected: 12 passed
+npm run dev
+# Open http://localhost:5173
+
+
+==============================================================================
+ STEP 12 — CHECK IN THE BROWSER
+==============================================================================
+# Dashboard        -> 413 papers, 412 DOIs; Neo4j / Gemini / FAISS dots green
+# System Hardware  -> CPU or GPU, matching USE_GPU in .env
+# Research Chat    -> What is the overpotential of Ni3S2 at 10 mA/cm2?
+# Knowledge Graph  -> search Ni3S2, double-click nodes; "Backend neo4j" shown
+# Evaluation       -> Run, to benchmark configurations A–F
+
+
+==============================================================================
+ STEP 13 — BENCHMARK REPORT (optional, backend window, .venv active)
+==============================================================================
+python -m scripts.run_benchmark
+notepad .\storage\benchmark_report.md
+# With answer quality (spends Gemini tokens):
+python -m scripts.run_benchmark --answers
+
+
+==============================================================================
+ DAILY START
+==============================================================================
+# Aura (Option A):     console.neo4j.io -> click Resume if the instance shows "Paused"
+# Desktop (Option B):  open Neo4j Desktop -> Start the sri-research instance
+
+# Window 1 (backend):
+cd C:\Projects\sri\backend; .\.venv\Scripts\Activate.ps1; uvicorn app.main:app --port 8000
+
+# Window 2 (frontend):
+cd C:\Projects\sri\frontend; npm run dev
+
+# Stop either one with Ctrl+C.
+
+
+==============================================================================
+ SWITCH CPU <-> GPU
+==============================================================================
+notepad C:\Projects\sri\backend\.env      # change USE_GPU=true / false, save
+# Restart the backend (Ctrl+C, then the uvicorn command again).
+python -m scripts.check_hardware          # confirm active_mode
+
+
+==============================================================================
+ TROUBLESHOOTING (Windows)
+==============================================================================
+# "running scripts is disabled"   -> Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+# "py is not recognized"          -> reinstall Python with "Add python.exe to PATH" ticked, reopen PowerShell
+# Neo4j Desktop "Create" disabled -> needs internet once to download the Neo4j version; restart Desktop
+# Neo4j "Unauthorized"            -> NEO4J_PASSWORD in .env does not match step 2
+# Neo4j "ServiceUnavailable"      -> instance not running/paused, or office network blocks port 7687 (Aura)
+# Gemini "not configured"         -> set GEMINI_API_KEY and GEMINI_MODEL in .env, restart backend
+# "FAISS index is empty"          -> run step 9b again
+# GPU fallback warning            -> torch.cuda.is_available() is False: redo step 4 (GPU) and update the NVIDIA driver
+# CUDA out of memory              -> in .env set GPU_EMBEDDING_BATCH_SIZE=8 and GPU_RERANK_BATCH_SIZE=8
+# Hugging Face symlink warning    -> harmless; to hide it:  $env:HF_HUB_DISABLE_SYMLINKS_WARNING="1"
+# Port 8000 already in use        -> find it: netstat -ano | findstr :8000
+#                                    or use another port:
+#                                    uvicorn app.main:app --port 8001
+#                                    then in the frontend window:
+#                                    $env:VITE_API_PROXY="http://localhost:8001"; npm run dev
+# Start over with fresh data      -> stop the backend, then (inside backend):
+#                                    Remove-Item -Recurse -Force .\storage
+#                                    python -m scripts.ingest
+==============================================================================

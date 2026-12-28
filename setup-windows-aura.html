@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scientific Research Intelligence — Windows Setup with Neo4j AuraDB</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#172033;--muted:#5d6b82;--line:#dce4ef;--blue:#2457d6;--blue2:#eaf0ff;--green:#137a4b;--amber:#8a5a00;--amberbg:#fff6df;--code:#101827}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(125deg,#14284d,#2457d6);color:white;padding:42px 20px}
+.hero{max-width:1050px;margin:auto}h1{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.15;margin:0 0 12px}header p{margin:0;color:#e1eaff;max-width:760px}
+main{max-width:1050px;margin:26px auto;padding:0 18px 60px}
+.notice{padding:15px 18px;border-radius:12px;margin:14px 0;background:var(--amberbg);border:1px solid #f0d99b;color:#634500}
+.notice strong{color:#4e3700}.ok{padding:15px 18px;border-radius:12px;margin:14px 0;background:#edf7f1;border:1px solid #b9e2c9;color:#0f5c39}
+.intro{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:14px 0;overflow:hidden;box-shadow:0 2px 8px #17203308}
+.step summary{cursor:pointer;list-style:none;padding:17px 20px;font-weight:700;font-size:1.06rem;display:flex;gap:12px;align-items:center}
+.step summary::-webkit-details-marker{display:none}.num{display:inline-grid;place-items:center;min-width:32px;height:32px;border-radius:9px;background:var(--blue2);color:var(--blue);font-weight:800}
+.content{padding:0 20px 20px}.content p{margin:8px 0}.muted{color:var(--muted)}
+pre{position:relative;background:var(--code);color:#e8eef8;padding:18px;border-radius:10px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:13.5px/1.65 Consolas,"Cascadia Code",monospace;margin:12px 0 16px}
+.copy{position:absolute;right:9px;top:9px;border:1px solid #64748b;background:#263449;color:#fff;border-radius:7px;padding:6px 10px;cursor:pointer;font-size:12px}
+.copy:hover{background:#385173}.cmd{padding-top:42px}.sub{font-weight:700;margin-top:18px;color:#263a5d}
+ul,ol{padding-left:22px}a{color:#2457d6}.footer{color:var(--muted);font-size:.9rem;text-align:center;margin-top:28px}
+table{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:.94rem}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#f3f6fb}
+code{background:#eef2f8;padding:1px 5px;border-radius:4px;font-size:.92em}pre code{background:none;padding:0}
+.toplink{display:inline-block;margin-top:14px;margin-right:8px;color:white;text-decoration:none;border:1px solid #ffffff66;border-radius:8px;padding:7px 12px}
+.check{list-style:none;padding-left:0}.check li{padding-left:28px;position:relative;margin:6px 0}.check li::before{content:"☐";position:absolute;left:4px;color:var(--blue)}
+@media(max-width:600px){header{padding:30px 18px}.content{padding:0 14px 16px}.step summary{padding:14px}.copy{position:static;float:right;margin:-5px -5px 8px 8px}pre{padding:14px;font-size:12.5px}}
+</style>
+</head>
+<body>
+<header id="top">
+ <div class="hero">
+  <h1>Scientific Research Intelligence</h1>
+  <p>Windows setup guide · Neo4j AuraDB (cloud) · PowerShell / Windows Terminal · No Docker</p>
+  <a class="toplink" href="#s2">Go to AuraDB credentials</a><a class="toplink" href="#daily">Daily startup</a>
+ </div>
+</header>
+<main>
+ <section class="intro">
+  <h2>Before you begin</h2>
+  <p>This guide assumes you have already <b>created a free AuraDB instance</b> at <a href="https://console.neo4j.io" target="_blank" rel="noopener">console.neo4j.io</a> and <b>downloaded its credentials file</b>. Follow the steps in order, in <b>Windows PowerShell</b> or <b>Windows Terminal</b>.</p>
+  <ul>
+   <li>Replace <code>C:\Projects</code> with your project folder. Avoid OneDrive-synced folders.</li>
+   <li>Replace <code>YOUR_GEMINI_KEY</code> with your key from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>.</li>
+   <li>Your Aura password and Gemini key go <b>only</b> into <code>backend\.env</code> on your laptop. Never paste them into code, chats, screenshots or GitHub.</li>
+  </ul>
+  <div class="notice"><strong>Note:</strong> lines beginning with <code>#</code> are comments, not commands. PowerShell ignores them, so you can copy whole blocks.</div>
+  <p class="sub">What you will have at the end</p>
+  <ul class="check">
+   <li>Backend connected to your AuraDB instance (<code>connected: True</code>)</li>
+   <li>413 papers loaded into Aura as a knowledge graph</li>
+   <li>App running at <code>http://localhost:5173</code>, with the graph backend shown as <code>neo4j</code></li>
+  </ul>
+ </section>
+
+ <details class="step" open>
+  <summary><span class="num">0</span> Install prerequisites (once)</summary>
+  <div class="content">
+   <p>Skip anything already installed. <code>winget</code> is included with supported Windows 10/11 installations.</p>
+   <pre class="cmd">winget install -e --id Python.Python.3.12
+winget install -e --id OpenJS.NodeJS.LTS
+winget install -e --id Git.Git</pre>
+   <p>Close PowerShell, open a new window, then check:</p>
+   <pre class="cmd">py -3.12 --version
+node --version
+npm --version</pre>
+   <p class="muted">Expected: Python 3.12.x, Node.js v22.22+ or v24+, and an npm version. Git is optional.</p>
+   <p class="sub">NVIDIA laptop only — check the driver</p>
+   <pre class="cmd">nvidia-smi</pre>
+   <p class="muted">The CUDA version is shown near the top-right. Not needed for CPU mode.</p>
+  </div>
+ </details>
+
+ <details class="step">
+  <summary><span class="num">1</span> Extract the project ZIP</summary>
+  <div class="content">
+   <pre class="cmd">mkdir C:\Projects -Force
+Expand-Archive -Path "$HOME\Downloads\Scientific-Research-Intelligence.zip" -DestinationPath C:\Projects -Force
+cd C:\Projects\sri
+dir</pre>
+   <p>You should see <code>backend</code>, <code>frontend</code>, <code>docs</code> and <code>README.md</code>. Docker files are optional; ignore them.</p>
+  </div>
+ </details>
+
+ <details class="step" id="s2" open>
+  <summary><span class="num">2</span> Check your AuraDB instance and credentials file</summary>
+  <div class="content">
+   <p class="sub">2.1 Make sure the instance is running</p>
+   <ol>
+    <li>Open <a href="https://console.neo4j.io" target="_blank" rel="noopener">console.neo4j.io</a> and log in.</li>
+    <li>Find your instance card. Its status must be <b>Running</b>. If it says <b>Paused</b>, click <b>Resume</b> and wait a minute or two.</li>
+   </ol>
+   <p class="sub">2.2 Find the downloaded credentials file</p>
+   <p>It is a <code>.txt</code> file in your Downloads folder. Its name usually starts with <code>Neo4j-</code>. This lists it:</p>
+   <pre class="cmd">Get-ChildItem "$HOME\Downloads\Neo4j-*.txt"</pre>
+   <p>Open it in Notepad (use the exact file name shown):</p>
+   <pre class="cmd">notepad "$HOME\Downloads\Neo4j-xxxxxxxx-Created-xxxx-xx-xx.txt"</pre>
+   <p>It contains lines like these. Your values will be different:</p>
+   <pre class="cmd">NEO4J_URI=neo4j+s://a1b2c3d4.databases.neo4j.io
+NEO4J_USERNAME=neo4j
+NEO4J_PASSWORD=Abc123...long-generated-password
+NEO4J_DATABASE=neo4j          # some files have this line, some do not
+AURA_INSTANCEID=a1b2c3d4
+AURA_INSTANCENAME=sri-research</pre>
+   <p class="sub">2.3 What each value is used for</p>
+   <table>
+    <tr><th>Line in the credentials file</th><th>Goes into backend\.env?</th><th>Notes</th></tr>
+    <tr><td><code>NEO4J_URI</code></td><td>Yes</td><td>Must start with <code>neo4j+s://</code>. The <code>+s</code> means an encrypted connection, which Aura requires.</td></tr>
+    <tr><td><code>NEO4J_USERNAME</code></td><td>Yes</td><td>Usually <code>neo4j</code>.</td></tr>
+    <tr><td><code>NEO4J_PASSWORD</code></td><td>Yes</td><td>Copy exactly; no spaces or quotes around it.</td></tr>
+    <tr><td><code>NEO4J_DATABASE</code></td><td>Yes, if present</td><td>If the file has no such line, use <code>neo4j</code>.</td></tr>
+    <tr><td><code>AURA_INSTANCEID</code>, <code>AURA_INSTANCENAME</code></td><td>Not needed</td><td>The app ignores them. Harmless if copied.</td></tr>
+   </table>
+   <p class="sub">2.4 Optional: test the login in Aura</p>
+   <p>On the instance card, click <b>Query</b> (or <b>Open</b>). Log in with the username and password from the file. If you see a query editor, the credentials work. The database is empty for now; it gets filled in Step 9.</p>
+   <div class="notice"><strong>Keep the credentials file private.</strong> Move it out of Downloads into a private folder, for example <code>Documents\secrets</code>. Do not put it inside the project folder.</div>
+  </div>
+ </details>
+
+ <details class="step">
+  <summary><span class="num">3</span> Create and activate the backend virtual environment</summary>
+  <div class="content">
+   <pre class="cmd">cd C:\Projects\sri\backend
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1</pre>
+   <p>If PowerShell says script execution is disabled, run this once, then activate again:</p>
+   <pre class="cmd">Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+.\.venv\Scripts\Activate.ps1</pre>
+   <p>Your prompt should now begin with <code>(.venv)</code>. Keep it active for all backend steps.</p>
+   <pre class="cmd">python -m pip install --upgrade pip</pre>
+  </div>
+ </details>
+
+ <details class="step">
+  <summary><span class="num">4</span> Install PyTorch — CPU or NVIDIA GPU</summary>
+  <div class="content">
+   <p><b>CPU only</b> (any laptop):</p>
+   <pre class="cmd">pip install torch --index-url https://download.pytorch.org/whl/cpu</pre>
+   <p><b>NVIDIA GPU</b>, matching the CUDA version from <code>nvidia-smi</code>:</p>
+   <pre class="cmd"># CUDA 12.4 build
+pip install torch --index-url https://download.pytorch.org/whl/cu124
+
+# Or, if your driver shows CUDA 12.8 or newer:
+pip install torch --index-url https://download.pytorch.org/whl/cu128</pre>
+   <p>Check:</p>
+   <pre class="cmd">python -c "import torch; print(torch.__version__, torch.cuda.is_available())"</pre>
+   <p><code>True</code> means the GPU can be used. <code>False</code> means use CPU mode.</p>
+  </div>
+ </details>
+
+ <details class="step">
+  <summary><span class="num">5</span> Install backend packages</summary>
+  <div class="content">
+   <p>Inside <code>C:\Projects\sri\backend</code>, with <code>(.venv)</code> showing:</p>
+   <pre class="cmd">pip install -r requirements.txt</pre>
+  </div>
+ </details>
+
+ <details class="step" open>
+  <summary><span class="num">6</span> Put your Aura credentials into backend\.env</summary>
+  <div class="content">
+   <p>Create the file and open it:</p>
+   <pre class="cmd">Copy-Item .env.example .env
+notepad .env</pre>
+   <p>In Notepad, find the <b>NEO4J</b> section. Replace these four lines with the values from your credentials file (Step 2):</p>
+   <pre class="cmd">NEO4J_URI=neo4j+s://a1b2c3d4.databases.neo4j.io
+NEO4J_USERNAME=neo4j
+NEO4J_PASSWORD=paste-your-generated-password-here
+NEO4J_DATABASE=neo4j</pre>
+   <p>Then set Gemini and the hardware mode:</p>
+   <pre class="cmd">GEMINI_API_KEY=YOUR_GEMINI_KEY
+GEMINI_MODEL=gemini-3.7-flash
+
+# true only if Step 4 printed True
+USE_GPU=false</pre>
+   <p class="sub">Optional — faster on a good CPU</p>
+   <pre class="cmd">CPU_EMBEDDING_BATCH_SIZE=16
+CPU_RERANK_BATCH_SIZE=8</pre>
+   <p><b>Save</b> (Ctrl+S) and close Notepad.</p>
+   <div class="notice"><strong>Common mistakes:</strong>
+    <ul>
+     <li>Leaving the old <code>bolt://localhost:7687</code> URI. For Aura it must be your <code>neo4j+s://…databases.neo4j.io</code> address.</li>
+     <li>Adding quotes or spaces around the password.</li>
+     <li>Having two <code>NEO4J_URI</code> lines. Keep only one of each setting.</li>
+    </ul>
+   </div>
+   <p>Check what the app will read (this prints the URI only, never the password):</p>
+   <pre class="cmd">python -c "from app.core.config import get_settings as g; s=g(); print('URI:', s.NEO4J_URI); print('User:', s.NEO4J_USERNAME); print('Database:', s.NEO4J_DATABASE); print('Password set:', bool(s.NEO4J_PASSWORD))"</pre>
+   <p>Expected: your <code>neo4j+s://</code> URI, user <code>neo4j</code>, database <code>neo4j</code>, and <code>Password set: True</code>.</p>
+  </div>
+ </details>
+
+ <details class="step" open>
+  <summary><span class="num">7</span> Test the Aura connection and hardware mode</summary>
+  <div class="content">
+   <p class="sub">7.1 Neo4j Aura connection</p>
+   <pre class="cmd">python -c "from app.graph.neo4j_client import get_neo4j; c=get_neo4j(); print('connected:', c.available(max_age=0), c.last_error or '')"</pre>
+   <div class="ok"><b>connected: True</b> → continue to the next step.</div>
+   <p>If it prints <code>connected: False</code>, read the message after it:</p>
+   <table>
+    <tr><th>Message contains</th><th>Fix</th></tr>
+    <tr><td><code>Unauthorized</code> / authentication failure</td><td>The password in <code>.env</code> doesn't match the file. Paste it again, save, and re-run.</td></tr>
+    <tr><td><code>ServiceUnavailable</code> / timed out / cannot connect</td><td>The instance is paused (Resume it in the console), the URI has a typo, or your network blocks port 7687. Office Wi-Fi sometimes does; try a phone hotspot.</td></tr>
+    <tr><td><code>Database does not exist</code></td><td>Set <code>NEO4J_DATABASE</code> to the value in your credentials file, or to the instance ID shown on the Aura card.</td></tr>
+    <tr><td><code>NEO4J_PASSWORD is not set</code></td><td><code>.env</code> wasn't saved, or isn't in <code>C:\Projects\sri\backend</code>.</td></tr>
+   </table>
+   <p class="sub">7.2 Hardware mode</p>
+   <pre class="cmd">python -m scripts.check_hardware</pre>
+   <p>Look for <code>"active_mode": "CPU"</code> or <code>"active_mode": "GPU"</code>.</p>
+  </div>
+ </details>
+
+ <details class="step">
+  <summary><span class="num">8</span> Run backend tests</summary>
+  <div class="content">
+   <p>The tests use test doubles, so they don't touch your Aura database or need a Gemini key.</p>
+   <pre class="cmd">pytest</pre>
+   <p class="muted">Expected: 67 passed, 1 skipped (68 passed on an NVIDIA GPU).</p>
+  </div>
+ </details>
+
+ <details class="step" open>
+  <summary><span class="num">9</span> Load the dataset into Aura (ingestion)</summary>
+  <div class="content">
+   <p class="sub">9A — Graph first (a few minutes)</p>
+   <p>This loads the 413 papers into SQLite and writes the knowledge graph to Aura. It skips the long embedding step:</p>
+   <pre class="cmd">python -m scripts.ingest --skip-embeddings</pre>
+   <p>In the printed summary, check:</p>
+   <ul>
+    <li><code>rows_detected</code>: 413 and <code>unique_doi</code>: 412</li>
+    <li><code>"graph"</code> → <code>"neo4j_written": true</code> and <code>"neo4j_error": null</code></li>
+   </ul>
+   <p class="sub">9B — Check the graph inside Aura</p>
+   <p>In the Aura console, click <b>Query</b> on your instance and run these one at a time:</p>
+   <pre class="cmd">MATCH (p:Paper) RETURN count(p) AS papers</pre>
+   <p class="muted">Expected: 413.</p>
+   <pre class="cmd">SHOW CONSTRAINTS</pre>
+   <p class="muted">Expected: a list including <code>paper_id_unique</code> and <code>entity_id_unique</code>.</p>
+   <pre class="cmd">MATCH (n:Entity)
+RETURN [l IN labels(n) WHERE l &lt;&gt; 'Entity'][0] AS type, count(*) AS n
+ORDER BY n DESC</pre>
+   <p class="muted">Node counts by type (Evidence, Measurement, ResearchFinding, Sample…): about 26,000 in total.</p>
+   <pre class="cmd">MATCH (p:Paper)-[:REPORTS]-&gt;(s:Sample)-[:CONTAINS]-&gt;(m:Material {name: 'Ni3S2'})
+RETURN p, s, m LIMIT 25</pre>
+   <p class="muted">Draws a small visual graph: papers → samples → Ni3S2.</p>
+   <p class="sub">9C — Full ingestion (builds the search vectors)</p>
+   <pre class="cmd">python -m scripts.ingest</pre>
+   <p class="muted">The graph is already in Aura, so this run only builds embeddings. The first run downloads BGE-M3 (about 2.3 GB). Expect 20–60 minutes on CPU, or a few minutes on GPU. If it stops, run the same command again; it resumes.</p>
+   <p>Check: <code>"embeddings"</code> → <code>"status": "completed"</code> and <code>"index_size": 5911</code>.</p>
+   <div class="notice"><strong>Aura Free size:</strong> this project uses about 26,000 nodes and 58,000 relationships, well within the free tier. Re-running ingestion does not create duplicates.</div>
+  </div>
+ </details>
+
+ <details class="step">
+  <summary><span class="num">10</span> Start the backend server</summary>
+  <div class="content">
+   <p>Keep this PowerShell window open (backend folder, <code>(.venv)</code> active):</p>
+   <pre class="cmd">uvicorn app.main:app --port 8000</pre>
+   <ul>
+    <li>API documentation: <a href="http://localhost:8000/docs" target="_blank">http://localhost:8000/docs</a></li>
+    <li>Health check: <a href="http://localhost:8000/api/system/health" target="_blank">http://localhost:8000/api/system/health</a> — look for <code>"neo4j": {"status": "ok"}</code></li>
+   </ul>
+   <p class="muted">The first chat question downloads the reranker model (about 2.2 GB, once).</p>
+  </div>
+ </details>
+
+ <details class="step">
+  <summary><span class="num">11</span> Install and start the frontend</summary>
+  <div class="content">
+   <p>Open a <b>second</b> PowerShell window. Leave the backend running.</p>
+   <pre class="cmd">cd C:\Projects\sri\frontend
+npm install
+npm test
+npm run dev</pre>
+   <p>Expected: 12 tests passed. Open <a href="http://localhost:5173" target="_blank">http://localhost:5173</a>.</p>
+  </div>
+ </details>
+
+ <details class="step">
+  <summary><span class="num">12</span> Verify everything in the browser</summary>
+  <div class="content">
+   <ul class="check">
+    <li><b>Dashboard:</b> 413 papers and 412 DOIs; the <b>Neo4j</b> dot is green and shows your Aura URI; the graph card says <code>graph: neo4j</code>.</li>
+    <li><b>System Hardware:</b> CPU or GPU, matching <code>USE_GPU</code>.</li>
+    <li><b>Knowledge Graph:</b> the left panel says <b>Backend neo4j</b>. Search <code>Ni3S2</code> and double-click nodes to expand.</li>
+    <li><b>Research Chat:</b> ask <code>What is the overpotential of Ni3S2 at 10 mA/cm2?</code> In the <b>Graph</b> tab of the answer panel, the backend should be <code>neo4j</code>.</li>
+    <li><b>Evaluation:</b> click Run to benchmark configurations A–F.</li>
+   </ul>
+   <div class="notice">If the app shows <code>sqlite_mirror</code> instead of <code>neo4j</code>, the backend couldn't reach Aura. Usually the instance is paused. Resume it, then restart the backend.</div>
+  </div>
+ </details>
+
+ <details class="step">
+  <summary><span class="num">13</span> Benchmark report (optional)</summary>
+  <div class="content">
+   <pre class="cmd">python -m scripts.run_benchmark
+notepad .\storage\benchmark_report.md</pre>
+   <p>With answer-quality metrics (uses Gemini tokens):</p>
+   <pre class="cmd">python -m scripts.run_benchmark --answers</pre>
+  </div>
+ </details>
+
+ <details class="step" id="daily">
+  <summary><span class="num">↻</span> Daily startup</summary>
+  <div class="content">
+   <p><b>1. Aura:</b> open <a href="https://console.neo4j.io" target="_blank" rel="noopener">console.neo4j.io</a>. If your instance says <b>Paused</b>, click <b>Resume</b> and wait for <b>Running</b>. Free instances can pause when unused.</p>
+   <p><b>2. Window 1 — backend:</b></p>
+   <pre class="cmd">cd C:\Projects\sri\backend
+.\.venv\Scripts\Activate.ps1
+uvicorn app.main:app --port 8000</pre>
+   <p><b>3. Window 2 — frontend:</b></p>
+   <pre class="cmd">cd C:\Projects\sri\frontend
+npm run dev</pre>
+   <p>Open <a href="http://localhost:5173" target="_blank">http://localhost:5173</a>. Stop either server with <code>Ctrl+C</code>.</p>
+   <p class="muted">There's no need to re-run ingestion every day. Run it only when the Excel file changes.</p>
+  </div>
+ </details>
+
+ <details class="step">
+  <summary><span class="num">⇄</span> Switch between CPU and GPU</summary>
+  <div class="content">
+   <pre class="cmd">notepad C:\Projects\sri\backend\.env</pre>
+   <p>Change <code>USE_GPU=true</code> or <code>false</code>, save, and restart the backend (Ctrl+C, then the uvicorn command again). Confirm:</p>
+   <pre class="cmd">cd C:\Projects\sri\backend
+.\.venv\Scripts\Activate.ps1
+python -m scripts.check_hardware</pre>
+   <p class="muted">This does not install GPU PyTorch; do Step 4 (GPU) first. It has no effect on Aura, which runs in the cloud.</p>
+  </div>
+ </details>
+
+ <details class="step">
+  <summary><span class="num">!</span> Troubleshooting</summary>
+  <div class="content">
+   <p class="sub">AuraDB</p>
+   <ul>
+    <li><b>Instance paused:</b> Resume it in the Aura console, then restart the backend.</li>
+    <li><b>Lost the password:</b> reset it from the instance's menu in the Aura console, or create a new free instance. Then update <code>NEO4J_PASSWORD</code> (and <code>NEO4J_URI</code> if it's a new instance) and run <code>python -m scripts.ingest</code> again.</li>
+    <li><b>Unauthorized / ServiceUnavailable / Database does not exist:</b> see the table in Step 7.</li>
+    <li><b>Aura temporarily unreachable:</b> the app keeps working from its local SQLite copy of the graph, shown as <code>sqlite_mirror</code>. When Aura is back, restart the backend.</li>
+   </ul>
+   <p class="sub">Windows / Python</p>
+   <ul>
+    <li><b>“Running scripts is disabled”:</b> <code>Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned</code>, then activate again.</li>
+    <li><b>“py is not recognized”:</b> reinstall Python with “Add python.exe to PATH” ticked; reopen PowerShell.</li>
+    <li><b>Hugging Face symlink warning:</b> harmless. To hide it: <code>$env:HF_HUB_DISABLE_SYMLINKS_WARNING="1"</code></li>
+   </ul>
+   <p class="sub">App</p>
+   <ul>
+    <li><b>Gemini “not configured”:</b> set <code>GEMINI_API_KEY</code> and <code>GEMINI_MODEL</code> in <code>.env</code>, then restart the backend.</li>
+    <li><b>FAISS index is empty:</b> run Step 9C.</li>
+    <li><b>GPU fallback warning:</b> <code>torch.cuda.is_available()</code> is False. Reinstall the CUDA build of PyTorch and check the NVIDIA driver.</li>
+    <li><b>CUDA out of memory:</b> add to <code>.env</code>, then restart:</li>
+   </ul>
+   <pre class="cmd">GPU_EMBEDDING_BATCH_SIZE=8
+GPU_RERANK_BATCH_SIZE=8</pre>
+   <ul><li><b>Port 8000 already in use:</b></li></ul>
+   <pre class="cmd">netstat -ano | findstr :8000
+# or use port 8001:
+uvicorn app.main:app --port 8001
+# then in the frontend window:
+$env:VITE_API_PROXY="http://localhost:8001"
+npm run dev</pre>
+   <p><b>Start over with fresh local data</b> (stop the backend first; run inside <code>backend</code>):</p>
+   <pre class="cmd">Remove-Item -Recurse -Force .\storage
+python -m scripts.ingest</pre>
+   <div class="notice"><strong>Careful:</strong> this deletes the local <code>storage</code> folder (SQLite database and vectors). Your Aura graph is not deleted; the next ingestion updates it in place without creating duplicates.</div>
+  </div>
+ </details>
+ <p class="footer">Scientific Research Intelligence · Windows setup with Neo4j AuraDB · No Docker required</p>
+</main>
+<script>
+document.querySelectorAll("pre").forEach((block) => {
+  const button = document.createElement("button");
+  button.className = "copy";
+  button.type = "button";
+  button.textContent = "Copy";
+  button.addEventListener("click", async () => {
+    const clone = block.cloneNode(true);
+    clone.querySelectorAll("button").forEach((b) => b.remove());
+    try {
+      await navigator.clipboard.writeText(clone.textContent.trim());
+      button.textContent = "Copied!";
+      setTimeout(() => button.textContent = "Copy", 1400);
+    } catch {
+      button.textContent = "Select and copy";
+    }
+  });
+  block.appendChild(button);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,685 @@
+[
+ {
+  "id": "direct_factual-1",
+  "category": "direct_factual",
+  "question": "Which samples and catalysts were studied in the paper \"Nanoarchitectonics of la‐doped ni 3 s 2 /MoS 2 hetetostructural electrocatalysts for water electrolysis\"?",
+  "relevant_paper_ids": [
+   "Pc852de8a77f6"
+  ]
+ },
+ {
+  "id": "direct_factual-2",
+  "category": "direct_factual",
+  "question": "Which samples and catalysts were studied in the paper \"Ni(OH) 2 -derived lamellar MoS 2 /ni 3 s 2 /NF with fe-doped heterojunction catalysts for efficient overall water splitting\"?",
+  "relevant_paper_ids": [
+   "P2558d1d6488f"
+  ]
+ },
+ {
+  "id": "direct_factual-3",
+  "category": "direct_factual",
+  "question": "Which samples and catalysts were studied in the paper \"Preparation of fe‐doped ni3s2/ni(oh)2/ni/nsg composites and enhanced water splitting performance\"?",
+  "relevant_paper_ids": [
+   "P0761434664c9"
+  ]
+ },
+ {
+  "id": "direct_factual-4",
+  "category": "direct_factual",
+  "question": "Which samples and catalysts were studied in the paper \"Craved ni3s2–sm2o3 heterojunction with enhanced electrocatalytic stability and oxygen evolution reaction\"?",
+  "relevant_paper_ids": [
+   "Pe78bf7a7d300"
+  ]
+ },
+ {
+  "id": "direct_factual-5",
+  "category": "direct_factual",
+  "question": "Which samples and catalysts were studied in the paper \"Surface reconstruction of se-doped NiS2 enables high-efficiency oxygen evolution reaction\"?",
+  "relevant_paper_ids": [
+   "P4fd3f41f5de5"
+  ]
+ },
+ {
+  "id": "direct_factual-6",
+  "category": "direct_factual",
+  "question": "Which samples and catalysts were studied in the paper \"Ru/Fe dual-modulated ni3s2/nf enabling electronic redistribution and surface reconstruction for efficient alkaline overall water splitting\"?",
+  "relevant_paper_ids": [
+   "P498a6becdc7f"
+  ]
+ },
+ {
+  "id": "direct_factual-7",
+  "category": "direct_factual",
+  "question": "Which samples and catalysts were studied in the paper \"One-pot synthesis of edge-rich Ni3S2/MoS2 heterojunction for superior overall water splitting\"?",
+  "relevant_paper_ids": [
+   "P4348d21a6385"
+  ]
+ },
+ {
+  "id": "direct_factual-8",
+  "category": "direct_factual",
+  "question": "Which samples and catalysts were studied in the paper \"Multiheterostructure electrocatalyst engineered by in situ growth of NiS 2 /ReS 2 interface on 2d mof‐derived CoS 2 nanoarrays for enhanced electrocatalytic water splitting\"?",
+  "relevant_paper_ids": [
+   "P2c67d5db4a4f"
+  ]
+ },
+ {
+  "id": "paper_discovery-1",
+  "category": "paper_discovery",
+  "question": "What does the paper with DOI 10.1016/j.ijhydene.2026.156226 report about OER activity?",
+  "relevant_paper_ids": [
+   "Pe655a1481d85"
+  ]
+ },
+ {
+  "id": "paper_discovery-2",
+  "category": "paper_discovery",
+  "question": "What does the paper with DOI 10.1016/j.ijhydene.2026.157434 report about OER activity?",
+  "relevant_paper_ids": [
+   "P23b8cde7ddec"
+  ]
+ },
+ {
+  "id": "paper_discovery-3",
+  "category": "paper_discovery",
+  "question": "What does the paper with DOI 10.1016/j.jallcom.2023.170842 report about OER activity?",
+  "relevant_paper_ids": [
+   "Pd0bd85f1f97d"
+  ]
+ },
+ {
+  "id": "paper_discovery-4",
+  "category": "paper_discovery",
+  "question": "What does the paper with DOI 10.1007/s43207-024-00411-y report about OER activity?",
+  "relevant_paper_ids": [
+   "Pe78bf7a7d300"
+  ]
+ },
+ {
+  "id": "paper_discovery-5",
+  "category": "paper_discovery",
+  "question": "Which papers study urea oxidation with nickel sulfide based catalysts?",
+  "relevant_paper_ids": [
+   "P0d13a03261a6",
+   "P0f7557af5ec4",
+   "P1007da578524",
+   "P13de805ab8ab",
+   "P1acf548615bd",
+   "P23b8cde7ddec",
+   "P249a43de8d53",
+   "P44290a0dc6d7",
+   "P49c11e539e4e",
+   "P7a594cf80e4d",
+   "P83315e13da3a",
+   "Pc16f2e1a5298",
+   "Pcf62e4acdd69",
+   "Pe5ecd8ebce1f",
+   "Pe655a1481d85",
+   "Pf42b284a47d3"
+  ]
+ },
+ {
+  "id": "paper_discovery-6",
+  "category": "paper_discovery",
+  "question": "Which papers study AEM water electrolysis with nickel sulfide based catalysts?",
+  "relevant_paper_ids": [
+   "P1acf548615bd",
+   "P408e5a681007",
+   "P4f7daae2f833",
+   "P534a04e661ef",
+   "P5ae7fe726a81",
+   "P6679204cf547",
+   "P68f1eadc4d18",
+   "P6a347fb358cf",
+   "P8dc904c42944",
+   "P9a6480a5a971",
+   "Pc09c979e8aa8",
+   "Pc458f4abafb4",
+   "Pc461fa3b5da4",
+   "Pc922cd0ecb5a",
+   "Pe055ab366b42",
+   "Peab58df37b8b"
+  ]
+ },
+ {
+  "id": "paper_discovery-7",
+  "category": "paper_discovery",
+  "question": "Which papers study methanol oxidation with nickel sulfide based catalysts?",
+  "relevant_paper_ids": [
+   "P0d9e1d44546e",
+   "P2aa3a9d01b99",
+   "P7e1aa225280b",
+   "Pa93e0a19debb",
+   "Ped943deb63a3"
+  ]
+ },
+ {
+  "id": "chemical_composition-1",
+  "category": "chemical_composition",
+  "question": "Which papers report pyrite NiS2 as a crystal phase?",
+  "relevant_paper_ids": [
+   "P2c08e233aadc"
+  ],
+  "phase": "PH:NiS2|pyrite|PDF 89-3058"
+ },
+ {
+  "id": "chemical_composition-2",
+  "category": "chemical_composition",
+  "question": "Which papers report amorphous Cr2S3 as a crystal phase?",
+  "relevant_paper_ids": [
+   "P4d8afb69cb31"
+  ],
+  "phase": "PH:Cr2S3|amorphous|"
+ },
+ {
+  "id": "chemical_composition-3",
+  "category": "chemical_composition",
+  "question": "Which papers report hexagonal NiS as a crystal phase?",
+  "relevant_paper_ids": [
+   "P5b7f3a2795e3"
+  ],
+  "phase": "PH:NiS|hexagonal|PDF 01-089-1956"
+ },
+ {
+  "id": "chemical_composition-4",
+  "category": "chemical_composition",
+  "question": "Which papers report orthorhombic Ni9S8 as a crystal phase?",
+  "relevant_paper_ids": [
+   "P3b1e847bd041"
+  ],
+  "phase": "PH:Ni9S8|orthorhombic|"
+ },
+ {
+  "id": "chemical_composition-5",
+  "category": "chemical_composition",
+  "question": "Which papers report hexagonal Co9S8 as a crystal phase?",
+  "relevant_paper_ids": [
+   "Pb5d249519e72"
+  ],
+  "phase": "PH:Co9S8|hexagonal|JCPDS 19-0364"
+ },
+ {
+  "id": "chemical_composition-6",
+  "category": "chemical_composition",
+  "question": "Which papers report cubic Co9S8 as a crystal phase?",
+  "relevant_paper_ids": [
+   "Pc6f9d16856d1"
+  ],
+  "phase": "PH:Co9S8|cubic|PDF 65-6801"
+ },
+ {
+  "id": "chemical_composition-7",
+  "category": "chemical_composition",
+  "question": "Which papers report cubic Cu2O as a crystal phase?",
+  "relevant_paper_ids": [
+   "P031619ca9ba7"
+  ],
+  "phase": "PH:Cu2O|cubic|"
+ },
+ {
+  "id": "chemical_composition-8",
+  "category": "chemical_composition",
+  "question": "Which papers report cubic MoS2 as a crystal phase?",
+  "relevant_paper_ids": [
+   "P8d05fb623477"
+  ],
+  "phase": "PH:MoS2|cubic|JCPDS 87-2416"
+ },
+ {
+  "id": "synthesis_methodology-1",
+  "category": "synthesis_methodology",
+  "question": "Which NiFeOOH samples were prepared using electrodeposition synthesis?",
+  "relevant_paper_ids": [
+   "Pa87d3cfdb2a0"
+  ]
+ },
+ {
+  "id": "synthesis_methodology-2",
+  "category": "synthesis_methodology",
+  "question": "Which Ni3S2 samples were prepared using molten salt synthesis?",
+  "relevant_paper_ids": [
+   "Pb6fb1d103170"
+  ]
+ },
+ {
+  "id": "synthesis_methodology-3",
+  "category": "synthesis_methodology",
+  "question": "Which NiFeOOH samples were prepared using solvothermal synthesis?",
+  "relevant_paper_ids": [
+   "P3dc4bd6bece9"
+  ]
+ },
+ {
+  "id": "synthesis_methodology-4",
+  "category": "synthesis_methodology",
+  "question": "Which CoS2 samples were prepared using calcination/annealing synthesis?",
+  "relevant_paper_ids": [
+   "P2c67d5db4a4f"
+  ]
+ },
+ {
+  "id": "synthesis_methodology-5",
+  "category": "synthesis_methodology",
+  "question": "Which NiS2 samples were prepared using precipitation synthesis?",
+  "relevant_paper_ids": [
+   "P3475cd1eaa4f",
+   "P746628ef6bde"
+  ]
+ },
+ {
+  "id": "synthesis_methodology-6",
+  "category": "synthesis_methodology",
+  "question": "Which FeOOH samples were prepared using electrodeposition synthesis?",
+  "relevant_paper_ids": [
+   "P20f476895409",
+   "Peaec98c78c93"
+  ]
+ },
+ {
+  "id": "synthesis_methodology-7",
+  "category": "synthesis_methodology",
+  "question": "Which NiOOH samples were prepared using sulfidation synthesis?",
+  "relevant_paper_ids": [
+   "P4dd595e2b3e4"
+  ]
+ },
+ {
+  "id": "synthesis_methodology-8",
+  "category": "synthesis_methodology",
+  "question": "Which FeNi2S4 samples were prepared using sulfidation synthesis?",
+  "relevant_paper_ids": [
+   "Pc458f4abafb4",
+   "Pf244a28b351e"
+  ]
+ },
+ {
+  "id": "numerical_measurement-1",
+  "category": "numerical_measurement",
+  "question": "What OER overpotential was reported for Ni-CeO2 at 50 mA cm-2?",
+  "relevant_paper_ids": [
+   "Pdc05e428c7d6"
+  ],
+  "expected_value": "407",
+  "expected_unit": "mV"
+ },
+ {
+  "id": "numerical_measurement-2",
+  "category": "numerical_measurement",
+  "question": "What OER overpotential was reported for CoS2@ReS2 at 10 mA cm-2?",
+  "relevant_paper_ids": [
+   "P2c67d5db4a4f"
+  ],
+  "expected_value": "280",
+  "expected_unit": "mV"
+ },
+ {
+  "id": "numerical_measurement-3",
+  "category": "numerical_measurement",
+  "question": "What OER overpotential was reported for Fe-Ni3S2/Ni2P at 100 mA cm-2?",
+  "relevant_paper_ids": [
+   "P810b6773e7d1"
+  ],
+  "expected_value": "357",
+  "expected_unit": "mV"
+ },
+ {
+  "id": "numerical_measurement-4",
+  "category": "numerical_measurement",
+  "question": "What OER overpotential was reported for Ni3S2@NiFe LDH/NF at 10 mA cm-2?",
+  "relevant_paper_ids": [
+   "Pc103aa670235"
+  ],
+  "expected_value": "267.6",
+  "expected_unit": "mV"
+ },
+ {
+  "id": "numerical_measurement-5",
+  "category": "numerical_measurement",
+  "question": "What OER overpotential was reported for Fed-Ni-ZIF/MXene at 10 mA cm-2?",
+  "relevant_paper_ids": [
+   "P17b3882616e7"
+  ],
+  "expected_value": "290",
+  "expected_unit": "mV"
+ },
+ {
+  "id": "numerical_measurement-6",
+  "category": "numerical_measurement",
+  "question": "What OER overpotential was reported for NS@CF-LDH/NF at 10 mA cm-2?",
+  "relevant_paper_ids": [
+   "Pc74a75e91ab1"
+  ],
+  "expected_value": "216",
+  "expected_unit": "mV"
+ },
+ {
+  "id": "numerical_measurement-7",
+  "category": "numerical_measurement",
+  "question": "What OER overpotential was reported for FNSO-15 at 10 mA cm-2?",
+  "relevant_paper_ids": [
+   "P74ec105694d9"
+  ],
+  "expected_value": "304",
+  "expected_unit": "mV"
+ },
+ {
+  "id": "numerical_measurement-8",
+  "category": "numerical_measurement",
+  "question": "What OER overpotential was reported for CoPB at 10 mA cm-2?",
+  "relevant_paper_ids": [
+   "P959eed9c54fa"
+  ],
+  "expected_value": "268",
+  "expected_unit": "mV"
+ },
+ {
+  "id": "experimental_conditions-1",
+  "category": "experimental_conditions",
+  "question": "Under what electrolyte, reference electrode and iR-correction conditions was 0.06 RuO₂@NiS₂ tested for OER?",
+  "relevant_paper_ids": [
+   "P13de805ab8ab"
+  ]
+ },
+ {
+  "id": "experimental_conditions-2",
+  "category": "experimental_conditions",
+  "question": "Under what electrolyte, reference electrode and iR-correction conditions was FeCoNi LDH/Ni3S2/NF tested for OER?",
+  "relevant_paper_ids": [
+   "P69569791f3d3"
+  ]
+ },
+ {
+  "id": "experimental_conditions-3",
+  "category": "experimental_conditions",
+  "question": "Under what electrolyte, reference electrode and iR-correction conditions was NiFe@NF tested for OER?",
+  "relevant_paper_ids": [
+   "Pd02d7376d6ce"
+  ]
+ },
+ {
+  "id": "experimental_conditions-4",
+  "category": "experimental_conditions",
+  "question": "Under what electrolyte, reference electrode and iR-correction conditions was Ni3S2/Ni(OH)2-5h tested for OER?",
+  "relevant_paper_ids": [
+   "Pfcd9992047f4"
+  ]
+ },
+ {
+  "id": "experimental_conditions-5",
+  "category": "experimental_conditions",
+  "question": "Under what electrolyte, reference electrode and iR-correction conditions was NIS/TiO2/NF tested for OER?",
+  "relevant_paper_ids": [
+   "Pffd52f1580a9"
+  ]
+ },
+ {
+  "id": "experimental_conditions-6",
+  "category": "experimental_conditions",
+  "question": "Under what electrolyte, reference electrode and iR-correction conditions was Fe7S8@NF tested for OER?",
+  "relevant_paper_ids": [
+   "Pb79d2bf673ee"
+  ]
+ },
+ {
+  "id": "experimental_conditions-7",
+  "category": "experimental_conditions",
+  "question": "Under what electrolyte, reference electrode and iR-correction conditions was La5-NMS@NF tested for OER?",
+  "relevant_paper_ids": [
+   "Pc852de8a77f6"
+  ]
+ },
+ {
+  "id": "experimental_conditions-8",
+  "category": "experimental_conditions",
+  "question": "Under what electrolyte, reference electrode and iR-correction conditions was Ni3S2/LNO tested for OER?",
+  "relevant_paper_ids": [
+   "P7263fbf9d6ea"
+  ]
+ },
+ {
+  "id": "comparative-1",
+  "category": "comparative",
+  "question": "Compare the OER performance of NiCo@Ni3S2/NF with the reference NiCo/NF.",
+  "relevant_paper_ids": [
+   "P33d90f94889b"
+  ]
+ },
+ {
+  "id": "comparative-2",
+  "category": "comparative",
+  "question": "Compare the OER performance of CoS2@ReNiS with the reference ReS2.",
+  "relevant_paper_ids": [
+   "P2c67d5db4a4f"
+  ]
+ },
+ {
+  "id": "comparative-3",
+  "category": "comparative",
+  "question": "Compare the OER performance of Fe7S8/NiS2 with the reference FeOOH/Ni(OH)2.",
+  "relevant_paper_ids": [
+   "P97872a4442bd"
+  ]
+ },
+ {
+  "id": "comparative-4",
+  "category": "comparative",
+  "question": "Compare the OER performance of vs-Ni3S2/Fe2P with the reference Fe2P.",
+  "relevant_paper_ids": [
+   "P2d766c400aa6"
+  ]
+ },
+ {
+  "id": "comparative-5",
+  "category": "comparative",
+  "question": "Compare the OER performance of NiFeCo-LDH@NiS with the reference NiFeCo-LDH.",
+  "relevant_paper_ids": [
+   "P8d82af0524d2"
+  ]
+ },
+ {
+  "id": "comparative-6",
+  "category": "comparative",
+  "question": "Compare the OER performance of FeS@MSC-NiS2:Fe with the reference Solid-NiS2.",
+  "relevant_paper_ids": [
+   "P8ba09c8f0a09"
+  ]
+ },
+ {
+  "id": "comparative-7",
+  "category": "comparative",
+  "question": "Compare the OER performance of Fe-Ni3S2/PNF-5 with the reference PNF.",
+  "relevant_paper_ids": [
+   "Pf36c2f5b3ef7"
+  ]
+ },
+ {
+  "id": "comparative-8",
+  "category": "comparative",
+  "question": "Compare the OER performance of RuNiOH/Ni3S2/NF with the reference RuNiOH/NF.",
+  "relevant_paper_ids": [
+   "P64b9e6985089"
+  ]
+ },
+ {
+  "id": "multi_hop-1",
+  "category": "multi_hop",
+  "question": "Which calcination/annealing-prepared catalysts containing NiS underwent long-term stability testing, and how did they perform?",
+  "relevant_paper_ids": [
+   "P3e1da723b0f3",
+   "P4212ea3e60d5"
+  ]
+ },
+ {
+  "id": "multi_hop-2",
+  "category": "multi_hop",
+  "question": "Which phosphorization-prepared catalysts containing Co2P underwent long-term stability testing, and how did they perform?",
+  "relevant_paper_ids": [
+   "P5c361e192bfe",
+   "Pa47a661bb586"
+  ]
+ },
+ {
+  "id": "multi_hop-3",
+  "category": "multi_hop",
+  "question": "Which solvothermal-prepared catalysts containing NiS2 underwent long-term stability testing, and how did they perform?",
+  "relevant_paper_ids": [
+   "P3703b124085e"
+  ]
+ },
+ {
+  "id": "multi_hop-4",
+  "category": "multi_hop",
+  "question": "Which electrochemical activation/reconstruction-prepared catalysts containing NiOOH underwent long-term stability testing, and how did they perform?",
+  "relevant_paper_ids": [
+   "P981c27a39b36"
+  ]
+ },
+ {
+  "id": "multi_hop-5",
+  "category": "multi_hop",
+  "question": "Which hydrothermal-prepared catalysts containing VS2 underwent long-term stability testing, and how did they perform?",
+  "relevant_paper_ids": [
+   "P47a8045247ff"
+  ]
+ },
+ {
+  "id": "multi_hop-6",
+  "category": "multi_hop",
+  "question": "Which corrosion/etching-prepared catalysts containing WS2 underwent long-term stability testing, and how did they perform?",
+  "relevant_paper_ids": [
+   "P39b72c183270"
+  ]
+ },
+ {
+  "id": "multi_hop-7",
+  "category": "multi_hop",
+  "question": "Which sulfidation-prepared catalysts containing Fe2WO6 underwent long-term stability testing, and how did they perform?",
+  "relevant_paper_ids": [
+   "Pc8eb48e55f7c"
+  ]
+ },
+ {
+  "id": "multi_hop-8",
+  "category": "multi_hop",
+  "question": "Which hydrothermal-prepared catalysts containing MnS underwent long-term stability testing, and how did they perform?",
+  "relevant_paper_ids": [
+   "Pa99466f719ad"
+  ]
+ },
+ {
+  "id": "durability-1",
+  "category": "durability",
+  "question": "How long was the stability test for Ni3S2–FeMoO4/NFF and at what current density?",
+  "relevant_paper_ids": [
+   "Pc4f8a6211d88"
+  ],
+  "expected_value": "50",
+  "expected_unit": "h"
+ },
+ {
+  "id": "durability-2",
+  "category": "durability",
+  "question": "How long was the stability test for Fe–Ni3S2 and at what current density?",
+  "relevant_paper_ids": [
+   "Pe85c014c4f1d"
+  ],
+  "expected_value": "40",
+  "expected_unit": "h"
+ },
+ {
+  "id": "durability-3",
+  "category": "durability",
+  "question": "How long was the stability test for Co–MoS2/NiS2/CP and at what current density?",
+  "relevant_paper_ids": [
+   "P8597a1947571"
+  ],
+  "expected_value": "24",
+  "expected_unit": "h"
+ },
+ {
+  "id": "durability-4",
+  "category": "durability",
+  "question": "How long was the stability test for NiS@WS2-2 and at what current density?",
+  "relevant_paper_ids": [
+   "Pd7c70430fb91"
+  ],
+  "expected_value": "120",
+  "expected_unit": "h"
+ },
+ {
+  "id": "durability-5",
+  "category": "durability",
+  "question": "How long was the stability test for Cr-NiS2@NF and at what current density?",
+  "relevant_paper_ids": [
+   "P534a04e661ef"
+  ],
+  "expected_value": "100",
+  "expected_unit": "h"
+ },
+ {
+  "id": "durability-6",
+  "category": "durability",
+  "question": "How long was the stability test for Fe–Ni3S2/Ni foam and at what current density?",
+  "relevant_paper_ids": [
+   "P22b27188a112"
+  ],
+  "expected_value": "100",
+  "expected_unit": "h"
+ },
+ {
+  "id": "durability-7",
+  "category": "durability",
+  "question": "How long was the stability test for a-Ni3S2/Cu and at what current density?",
+  "relevant_paper_ids": [
+   "Pdf2f57db7d74"
+  ],
+  "expected_value": "24",
+  "expected_unit": "h"
+ },
+ {
+  "id": "durability-8",
+  "category": "durability",
+  "question": "How long was the stability test for CoCe-Ni3S2/NF and at what current density?",
+  "relevant_paper_ids": [
+   "P3116677ba520"
+  ],
+  "expected_value": "100",
+  "expected_unit": "h"
+ },
+ {
+  "id": "unanswerable-1",
+  "category": "unanswerable",
+  "question": "What is the OER overpotential of LaCoO3 perovskite in 0.5 M H2SO4 at 10 mA cm-2?",
+  "relevant_paper_ids": []
+ },
+ {
+  "id": "unanswerable-2",
+  "category": "unanswerable",
+  "question": "Which lithium-ion battery cathode materials were tested at 5C rate?",
+  "relevant_paper_ids": []
+ },
+ {
+  "id": "unanswerable-3",
+  "category": "unanswerable",
+  "question": "What is the photoluminescence quantum yield of CsPbBr3 nanocrystals?",
+  "relevant_paper_ids": []
+ },
+ {
+  "id": "unanswerable-4",
+  "category": "unanswerable",
+  "question": "Which papers report the CO2 reduction Faradaic efficiency of copper nanowires to ethylene?",
+  "relevant_paper_ids": []
+ },
+ {
+  "id": "unanswerable-5",
+  "category": "unanswerable",
+  "question": "What is the tensile strength of graphene-reinforced aluminium composites?",
+  "relevant_paper_ids": []
+ },
+ {
+  "id": "unanswerable-6",
+  "category": "unanswerable",
+  "question": "Who won the 2022 FIFA World Cup?",
+  "relevant_paper_ids": []
+ }
+]

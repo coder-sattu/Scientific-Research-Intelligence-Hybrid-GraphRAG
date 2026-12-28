@@ -1,0 +1,237 @@
+{
+  "questions": 77,
+  "configs": {
+    "A_bm25": {
+      "label": "A. BM25 only",
+      "status": "completed",
+      "error": null,
+      "overall": {
+        "recall@5": 0.7831,
+        "precision@5": 0.1941,
+        "mrr": 0.7445,
+        "latency_ms": 15.6775
+      },
+      "by_category": {
+        "chemical_composition": {
+          "recall@5": 0.75,
+          "precision@5": 0.15,
+          "mrr": 0.4263,
+          "latency_ms": 3.7919
+        },
+        "comparative": {
+          "recall@5": 1.0,
+          "precision@5": 0.2063,
+          "mrr": 1.0,
+          "latency_ms": 17.6924
+        },
+        "direct_factual": {
+          "recall@5": 1.0,
+          "precision@5": 0.25,
+          "mrr": 1.0,
+          "latency_ms": 30.2774
+        },
+        "durability": {
+          "recall@5": 0.875,
+          "precision@5": 0.2125,
+          "mrr": 0.8958,
+          "latency_ms": 18.7182
+        },
+        "experimental_conditions": {
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 0.9375,
+          "latency_ms": 11.3699
+        },
+        "multi_hop": {
+          "recall@5": 0.0,
+          "precision@5": 0.0,
+          "mrr": 0.0455,
+          "latency_ms": 29.4028
+        },
+        "numerical_measurement": {
+          "recall@5": 1.0,
+          "precision@5": 0.2229,
+          "mrr": 1.0,
+          "latency_ms": 11.4635
+        },
+        "paper_discovery": {
+          "recall@5": 0.8,
+          "precision@5": 0.35,
+          "mrr": 0.7857,
+          "latency_ms": 10.64
+        },
+        "synthesis_methodology": {
+          "recall@5": 0.625,
+          "precision@5": 0.175,
+          "mrr": 0.6146,
+          "latency_ms": 7.1117
+        }
+      },
+      "seconds": 1.1
+    },
+    "B_vector": {
+      "label": "B. Vector RAG only",
+      "status": "unavailable",
+      "error": "FAISS index is empty; run ingestion with embeddings",
+      "overall": {},
+      "by_category": {},
+      "seconds": 0.0
+    },
+    "C_vector_bm25": {
+      "label": "C. Vector + BM25",
+      "status": "unavailable",
+      "error": "FAISS index is empty; run ingestion with embeddings",
+      "overall": {},
+      "by_category": {},
+      "seconds": 0.0
+    },
+    "D_graph": {
+      "label": "D. GraphRAG only",
+      "status": "completed",
+      "error": null,
+      "overall": {
+        "recall@5": 0.7972,
+        "precision@5": 0.212,
+        "mrr": 0.6404,
+        "latency_ms": 23.066
+      },
+      "by_category": {
+        "chemical_composition": {
+          "recall@5": 0.75,
+          "precision@5": 0.25,
+          "mrr": 0.4344,
+          "latency_ms": 9.1709
+        },
+        "comparative": {
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 0.8438,
+          "latency_ms": 29.9644
+        },
+        "direct_factual": {
+          "recall@5": 0.375,
+          "precision@5": 0.075,
+          "mrr": 0.3073,
+          "latency_ms": 30.4785
+        },
+        "durability": {
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 0.7604,
+          "latency_ms": 30.7002
+        },
+        "experimental_conditions": {
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 0.8063,
+          "latency_ms": 38.9264
+        },
+        "multi_hop": {
+          "recall@5": 0.75,
+          "precision@5": 0.175,
+          "mrr": 0.7083,
+          "latency_ms": 10.8723
+        },
+        "numerical_measurement": {
+          "recall@5": 1.0,
+          "precision@5": 0.2063,
+          "mrr": 0.8375,
+          "latency_ms": 19.0633
+        },
+        "paper_discovery": {
+          "recall@5": 0.3714,
+          "precision@5": 0.3714,
+          "mrr": 0.3571,
+          "latency_ms": 22.1383
+        },
+        "synthesis_methodology": {
+          "recall@5": 0.875,
+          "precision@5": 0.25,
+          "mrr": 0.6729,
+          "latency_ms": 16.1635
+        }
+      },
+      "seconds": 1.6
+    },
+    "E_hybrid": {
+      "label": "E. Hybrid GraphRAG (router + rerank)",
+      "status": "unavailable",
+      "error": "FAISS index is empty; run ingestion with embeddings",
+      "overall": {},
+      "by_category": {},
+      "seconds": 0.0
+    },
+    "F_bm25_graph": {
+      "label": "F. BM25 + Graph (no vectors; extra)",
+      "status": "completed",
+      "error": null,
+      "overall": {
+        "recall@5": 0.9225,
+        "precision@5": 0.2169,
+        "mrr": 0.8339,
+        "latency_ms": 37.5902
+      },
+      "by_category": {
+        "chemical_composition": {
+          "recall@5": 0.875,
+          "precision@5": 0.175,
+          "mrr": 0.631,
+          "latency_ms": 12.7045
+        },
+        "comparative": {
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "latency_ms": 41.2493
+        },
+        "direct_factual": {
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 0.9375,
+          "latency_ms": 51.5722
+        },
+        "durability": {
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 0.9,
+          "latency_ms": 52.8206
+        },
+        "experimental_conditions": {
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 0.9167,
+          "latency_ms": 57.7121
+        },
+        "multi_hop": {
+          "recall@5": 0.6875,
+          "precision@5": 0.15,
+          "mrr": 0.5785,
+          "latency_ms": 37.7665
+        },
+        "numerical_measurement": {
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr": 1.0,
+          "latency_ms": 34.4408
+        },
+        "paper_discovery": {
+          "recall@5": 0.8571,
+          "precision@5": 0.4,
+          "mrr": 0.8571,
+          "latency_ms": 33.3244
+        },
+        "synthesis_methodology": {
+          "recall@5": 0.875,
+          "precision@5": 0.25,
+          "mrr": 0.6875,
+          "latency_ms": 16.188
+        }
+      },
+      "seconds": 2.7
+    }
+  },
+  "graph_backend": "sqlite_mirror",
+  "started_at": "2026-12-10T07:29:25.083702+00:00",
+  "note": "Silver-standard relevance from dataset records; paper-level metrics at k=5.",
+  "finished_at": "2026-12-10T07:29:30.508030+00:00"
+}
